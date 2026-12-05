@@ -6,15 +6,16 @@
     nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus();}});
   }
-  // Abertura em motion design: quatro cenas, 3,2 segundos cada, sem vídeo pesado.
+  // Abertura em motion design: quatro cenas, com navegação manual, sem vídeo pesado.
   const film=document.querySelector('#ct-film');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  let seen=false;try{seen=sessionStorage.getItem('daysi-motion-v3')==='1';}catch{}
+  let seen=false;try{seen=sessionStorage.getItem('daysi-motion-v4')==='1';}catch{}
   if(film && typeof film.showModal==='function' && !seen && !location.hash && !motion.matches){
     const stage=film.querySelector('.ct-film-stage'),scenes=[...film.querySelectorAll('[data-film-scene]')],track=film.querySelector('.ct-film-track span'),pause=film.querySelector('[data-ct-pause]');
-    const sceneTime=3200,duration=scenes.length*sceneTime;
+    const dots=[...film.querySelectorAll('[data-ct-scene]')];
+    const sceneTime=1650,duration=scenes.length*sceneTime;
     let elapsed=0,previous=null,frame=0,index=-1,paused=false,closing=false,finished=false,exitTimer=0;
-    const remember=()=>{try{sessionStorage.setItem('daysi-motion-v3','1');}catch{}};
+    const remember=()=>{try{sessionStorage.setItem('daysi-motion-v4','1');}catch{}};
     function cleanUp(){
       if(finished)return;finished=true;cancelAnimationFrame(frame);clearTimeout(exitTimer);
       document.removeEventListener('visibilitychange',resetClock);motion.removeEventListener?.('change',onMotion);
@@ -24,7 +25,7 @@
     function finish(immediate=false){
       if(closing||finished)return;closing=true;cancelAnimationFrame(frame);
       if(immediate||motion.matches){cleanUp();return;}
-      film.classList.add('is-leaving');exitTimer=setTimeout(cleanUp,650);
+      film.classList.add('is-leaving');exitTimer=setTimeout(cleanUp,380);
     }
     function resetClock(){previous=null;}
     function onMotion(e){if(e.matches)finish(true);}
@@ -40,11 +41,25 @@
       if(index!==next){
         index=next;stage.dataset.filmIndex=String(index);
         scenes.forEach((scene,i)=>{scene.classList.toggle('is-active',i===index);scene.setAttribute('aria-hidden',String(i!==index));});
+        dots.forEach((dot,i)=>i===index?dot.setAttribute('aria-current','step'):dot.removeAttribute('aria-current'));
       }
       track.style.transform='scaleX('+Math.min(1,elapsed/duration)+')';
       if(elapsed>=duration){finish();return;}
       frame=requestAnimationFrame(tick);
     }
+    function pickScene(next) {
+      if(closing||finished)return;
+      const chosen=Math.max(0,Math.min(next,scenes.length-1));
+      elapsed=chosen*sceneTime;
+      setPaused(true);
+    }
+    dots.forEach((dot,i)=>dot.addEventListener('click',()=>pickScene(i)));
+    film.addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        e.preventDefault();
+        pickScene(Math.max(index,0)+(e.key==='ArrowRight'?1:-1));
+      }
+    });
     pause.addEventListener('click',()=>setPaused(!paused));
     film.querySelector('[data-ct-skip]').addEventListener('click',()=>finish(true));
     film.addEventListener('cancel',e=>{e.preventDefault();finish(true);});
