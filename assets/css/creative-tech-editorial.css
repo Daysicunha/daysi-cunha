@@ -177,9 +177,6 @@ html{scroll-behavior:smooth}html.ct-intro-open{overflow:hidden}.ct-skip{position
 .ct-film--motion{transition:opacity .38s ease}
 .ct-film--motion .ct-film-scene{transition:opacity .36s ease,transform .48s cubic-bezier(.2,.65,.3,1),filter .36s ease}
 .ct-film-backdrop{background:radial-gradient(ellipse at 73% 22%,#a63d7457,transparent 52%),linear-gradient(118deg,#2b1631,#47213f 56%,#221626);transition:transform 1.65s ease,opacity .5s ease}
-.ct-film-steps{display:flex;justify-content:center;gap:6px}
-.ct-film-steps button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:1px solid #dca9c96b;border-radius:99px;color:#f3e5ee;background:#291e2c;cursor:pointer;font:600 .72rem/1 system-ui,sans-serif}
-.ct-film-steps button:hover,.ct-film-steps button[aria-current="step"]{border-color:#ff83bd;background:#ff83bd;color:#29162b}
 .ct-film--motion .ct-film-controls{gap:9px}
 .ct-hero.ct-hero--layered{background-image:radial-gradient(ellipse at 76% 31%,#9e357663 0%,transparent 55%),linear-gradient(153deg,transparent 34%,#ff72b62d 40%,#ff84bf74 42%,#ff3d9a24 44%,transparent 53%),linear-gradient(22deg,transparent 30%,#f96baf40 36%,#e872ae17 38%,transparent 46%),linear-gradient(120deg,#261426,#4e2347 58%,#29162b);background-size:cover;background-position:center;background-repeat:no-repeat}
 .ct-hero--layered>.ct-portrait img{max-width:100%;object-fit:contain}
@@ -190,3 +187,12 @@ html{scroll-behavior:smooth}html.ct-intro-open{overflow:hidden}.ct-skip{position
   .ct-film--motion .ct-film-controls{width:min(92%,380px)}
 }
 @media(max-height:550px){.ct-film--motion .ct-film-controls{bottom:10px;gap:5px}.ct-film--motion .ct-film-stage{overflow-y:auto}}
+
+/* Continuous intro motion: no numbered chapters, no blur over the headline. */
+.ct-film--motion .ct-film-scene{opacity:0;transform:translate3d(20px,11px,0) scale(1.018);filter:none;transition:opacity .38s ease,transform .56s cubic-bezier(.22,.68,.35,1)}
+.ct-film--motion .ct-film-scene.is-active{opacity:1;transform:none}
+.ct-film--motion .ct-film-scene.is-outgoing{opacity:0;transform:translate3d(-18px,-8px,0) scale(.99)}
+.ct-film--motion .ct-film-light{background:radial-gradient(ellipse at 52% 55%,#8b4e7a70,transparent 58%),linear-gradient(114deg,transparent 27%,#ff83bd28 42%,#ff83bd09 48%,transparent 62%);background-size:100% 100%,190% 100%;animation-duration:6.6s}
+.ct-film--motion .ct-film-controls{gap:14px}
+.ct-film--motion .ct-film-track{width:min(100%,290px)}
+@media(max-width:480px){.ct-film--motion .ct-film-scene{transform:translate3d(10px,10px,0) scale(1.012)}.ct-film--motion .ct-film-scene.is-active{transform:none}.ct-film--motion .ct-film-scene.is-outgoing{transform:translate3d(-10px,-7px,0)}}
