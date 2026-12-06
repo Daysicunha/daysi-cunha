@@ -69,3 +69,9 @@ body.ct {
 @media(prefers-reduced-motion:reduce){
   .ct .ct-btn,.ct-inner .button,.ct .ct-project {transition:none;animation:none}
 }
+
+/* Dark project cards retain their own contrast on the light home section. */
+.ct #portfolio .ct-project-body .ct-meta {color:#f5afd4}
+.ct #portfolio .ct-project-body .ct-project-link {color:#ff9dce}
+.ct #portfolio .ct-screen--tornearia .ct-screen-grid span:first-child {grid-column:span 2}
+.ct #portfolio .ct-screen--tornearia .ct-screen-grid span:last-child {display:none}
