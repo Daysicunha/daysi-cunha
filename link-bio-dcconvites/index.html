@@ -1,21 +1,74 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f9eff1">
-<meta name="description" content="Explore modelos reais da DC Convites, compare formatos e peça seu convite digital personalizado pelo WhatsApp."><meta name="robots" content="noindex,follow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#332136">
+<meta name="description" content="Abra um envelope de demonstração, veja modelos e preços e personalize seu convite digital com a DC Convites."><meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://daysicunha.com.br/link-bio-dcconvites"><link rel="stylesheet" href="/link-bio-dcconvites/vitrine.css?v=1">
 <title>DC Convites | Escolha seu convite digital</title>
+<style>
+:root{--ink:#302029;--muted:#624c57;--accent:#82234d;--accent-dark:#68203f;--paper:#fffbf4;--line:#d6c3c7;--wrap:1080px;background:#f4ece1}
+body{background:#f4ece1;background-image:repeating-linear-gradient(105deg,#351b2b06 0 1px,transparent 1px 5px)}
+.shell{padding-top:clamp(12px,3vw,30px)}
+.hero{background:#332136;background-image:radial-gradient(ellipse at 84% 31%,#653c59,transparent 68%),repeating-linear-gradient(28deg,#fff1 0 1px,transparent 1px 9px);color:#fff9ee;border:1px solid #42283e;border-radius:4px;padding:clamp(20px,5vw,56px);overflow:visible}
+.brand{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #f5d4dc4a;color:#fff5e8;font:750 .78rem/1.3 system-ui;letter-spacing:.14em;text-transform:uppercase}
+.brand span:last-child{color:#f5d3dc;font-weight:600;letter-spacing:.085em;text-align:right}
+.hero-layout{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(22px,5vw,64px);margin-top:clamp(18px,4vw,42px)}
+.hero-content{padding:0}
+.hero .kicker,.hero h1 em{color:#ffc4d5}
+.hero h1{font-size:clamp(3.1rem,8.1vw,6.85rem);line-height:.87;margin:11px 0 15px}
+.hero-content>p:not(.kicker){color:#f6e5e8;max-width:37ch}
+.hero-actions{margin-top:18px;gap:10px 18px}
+.hero .secondary{background:#ffe5e9;border-color:#ffe5e9;color:#47273e}
+.hero .secondary:hover{background:#fff7ef}
+.hero .quiet{color:#fff4e7;min-height:48px;display:inline-flex;align-items:center;font-weight:650;font-size:.9rem;text-underline-offset:.24em}
+.hero :is(summary,a):focus-visible{outline:3px solid #ffc4d5;outline-offset:5px}
+.button{border-radius:3px}
+.demo{width:min(100%,388px);margin:auto}
+.envelope{position:relative;display:grid;place-items:end center;list-style:none;cursor:pointer;min-height:174px;aspect-ratio:1.67;isolation:isolate;padding:10px;background:#c98496;border-radius:4px;box-shadow:0 13px 26px #20102075}
+.envelope::-webkit-details-marker{display:none}
+.envelope::before,.envelope::after{content:"";position:absolute;inset:0;pointer-events:none}
+.envelope::before{z-index:-2;background:linear-gradient(155deg,#ffd5d8,#eaa8b5 52%,#e097aa);clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%)}
+.envelope::after{z-index:-1;background:linear-gradient(175deg,#ffd3d9,#edacbc);clip-path:polygon(0 0,100% 0,50% 64%);transform-origin:top;transition:transform .38s ease}
+.seal{position:absolute;display:grid;place-content:center;left:50%;top:49%;translate:-50% 0;width:clamp(46px,13vw,58px);aspect-ratio:1;border-radius:48% 52% 43% 48%;border:3px double #f6c9d6;color:#fff5eb;background:radial-gradient(ellipse at top left,#905a7c,#491f42);box-shadow:0 4px 7px #4d243a7c;font:italic 1.19rem Georgia;transition:transform .25s}
+.envelope:hover .seal{transform:rotate(-9deg)}
+.envelope-label{font-weight:800;font-size:.91rem;color:#442237;background:#ffe8e8;padding:6px 12px;border-radius:2px}
+.demo[open] .envelope{min-height:82px;aspect-ratio:auto}
+.demo[open] .envelope::after{transform:scaleY(-.15)}
+.demo[open] .seal,.demo:not([open]) .open-label,.demo[open] .closed-label{display:none}
+.demo-card{margin:0 auto;width:calc(100% - 20px);background:var(--paper);color:var(--ink);padding:10px 12px 12px;box-shadow:0 8px 23px #20102a48;text-align:center;position:relative;animation:pull .35s cubic-bezier(.2,.8,.4,1) both}
+@keyframes pull{from{transform:translateY(-10px);opacity:.35}to{transform:none;opacity:1}}
+.demo-card img{width:100%;height:clamp(95px,24vw,150px);object-fit:cover;object-position:center 42%;border:1px solid var(--line)}
+.demo-note{margin:7px 0 0;font-size:.76rem;color:var(--muted);font-weight:700}
+.demo-card strong{display:block;font:1.25rem/1.1 Georgia;margin:5px 0 0}
+.demo-card a,.hero .demo-card a:focus-visible{color:var(--accent-dark);outline-color:var(--accent);min-height:44px;display:inline-flex;align-items:center;font-weight:800;text-underline-offset:.2em;font-size:.85rem}
+.intro{border-bottom:1px solid var(--line);padding-bottom:17px}
+.grid{gap:clamp(9px,2vw,17px)}
+.model{border-radius:2px;padding:clamp(4px,1vw,9px);box-shadow:0 4px 10px #39213509}
+.model-art{border:1px solid var(--line);aspect-ratio:1.12}
+.model-copy{padding:clamp(6px,1.4vw,13px) 4px 1px}
+.model h3{font:700 clamp(.98rem,2.3vw,1.28rem)/1.13 Georgia}
+.model-link{font-size:.83rem}
+.model-link:after{content:"↗";margin-left:auto;padding-left:.24em}
+.full{margin-top:20px}
+.guide,.contact{border-radius:4px}
+@media(max-width:680px){.hero-layout{grid-template-columns:1fr;gap:19px}.hero h1{font-size:clamp(3.05rem,12.3vw,5.1rem)}.demo{width:min(100%,325px);margin-top:6px}.hero .quiet{font-size:.85rem}.hero-actions a{flex:0 auto}.guide dl{grid-template-columns:1fr}}
+@media(max-width:367px){.hero-actions a{flex:1 0 100%}.hero .quiet{margin-top:-10px}.envelope{min-height:153px}.brand{font-size:.71rem}.hero{padding:15px}}
+@media(prefers-reduced-motion:reduce){.envelope::after,.seal{transition:none}.demo-card{animation:none}}
+</style>
 </head>
 <body>
 <a href="#modelos" class="skip">Ir para os modelos</a>
 <main class="shell">
 <header class="hero">
-<div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="30" height="21" rx="4"/><path d="m6 12 14 11 14-11m-27 17 9-9m17 9-9-9"/></svg><span>DC Convites</span></div>
-<div class="hero-layout"><div class="hero-content"><p class="kicker">Convites digitais personalizados</p><h1>A festa começa<br>no <em>convite.</em></h1><p>Escolha um modelo que combine com a sua celebração. A gente personaliza os detalhes com você.</p><div class="hero-actions"><a class="button primary" href="https://wa.me/5531995362452?text=Ol%C3%A1%21%20Vim%20pela%20bio%20da%20DC%20Convites%20e%20quero%20falar%20sobre%20um%20convite.">Pedir pelo WhatsApp</a><a class="button secondary" href="#modelos">Ver modelos</a></div></div>
-<div class="hero-art" aria-hidden="true"><img class="art-back" src="/link-bio-dcconvites/modelos/jardim.webp" width="480" height="408" alt=""><img class="art-front" src="/link-bio-dcconvites/modelos/capivara.webp" width="480" height="408" alt=""></div></div>
-</header>
+<div class="brand"><span>DC Convites</span><span>Convites digitais</span></div>
+<div class="hero-layout">
+<div class="hero-content"><p class="kicker">Para: você</p><h1>Tem festa<br><em>no ar.</em></h1><p>Antes de escolher seu convite, veja como é estar do outro lado: o de quem recebe.</p>
+<div class="hero-actions"><a class="button secondary" href="#modelos">Ver modelos e preços</a><a class="quiet" href="https://wa.me/5531995362452?text=Ol%C3%A1%21%20Vim%20pela%20bio%20da%20DC%20Convites%20e%20quero%20falar%20sobre%20um%20convite.">Falar no WhatsApp ↗</a></div></div>
+<details class="demo"><summary class="envelope"><span class="seal" aria-hidden="true">DC</span><span class="envelope-label closed-label">Abrir o envelope</span><span class="envelope-label open-label">Fechar o envelope</span></summary>
+<div class="demo-card"><img src="/link-bio-dcconvites/modelos/capivara.webp" width="480" height="408" alt="Ilustração do convite Capivara"><p class="demo-note">Uma prévia do modelo Capivara</p><strong>A partir de R$ 30,00</strong><a href="https://wa.me/5531995362452?text=Ol%C3%A1%21%20Vim%20pela%20bio%20da%20DC%20Convites%20e%20gostei%20do%20modelo%20Capivara.%20Quero%20saber%20como%20personalizar%20para%20a%20minha%20festa.">Quero o modelo Capivara</a></div></details>
+</div></header>
 <section id="modelos" class="models" aria-labelledby="model-title">
-<div class="intro"><p class="kicker">Do catálogo da DC</p><h2 id="model-title">Seis ideias para a sua festa</h2><p>Gostou de um tema? Toque no modelo para abrir o atendimento com o nome dele na mensagem.</p></div>
+<div class="intro"><p class="kicker">Do catálogo da DC</p><h2 id="model-title">Escolha o convite da sua festa</h2><p>Seis modelos do catálogo, com preços iniciais. Ao escolher um, o nome do modelo já vai na mensagem do WhatsApp.</p></div>
 <div class="grid"><article class="model"><div class="model-art"><img src="/link-bio-dcconvites/modelos/capivara.webp" width="480" height="408" loading="lazy" decoding="async" alt="Arte do modelo Capivara"></div><div class="model-copy"><p class="format">Imagem ou PDF interativo</p><h3>Capivara</h3><p class="price">A partir de <strong>R$ 30,00</strong></p><a class="model-link" href="https://wa.me/5531995362452?text=Ol%C3%A1%21%20Vim%20pela%20bio%20da%20DC%20Convites%20e%20gostei%20do%20modelo%20Capivara.%20Quero%20saber%20como%20personalizar%20para%20a%20minha%20festa." aria-label="Pedir o modelo Capivara pelo WhatsApp">Quero este modelo</a></div></article>
 <article class="model"><div class="model-art"><img src="/link-bio-dcconvites/modelos/abelhinha.webp" width="480" height="408" loading="lazy" decoding="async" alt="Arte do modelo Abelhinha Interativo"></div><div class="model-copy"><p class="format">Interativo</p><h3>Abelhinha Interativo</h3><p class="price">A partir de <strong>R$ 45,00</strong></p><a class="model-link" href="https://wa.me/5531995362452?text=Ol%C3%A1%21%20Vim%20pela%20bio%20da%20DC%20Convites%20e%20gostei%20do%20modelo%20Abelhinha%20Interativo.%20Quero%20saber%20como%20personalizar%20para%20a%20minha%20festa." aria-label="Pedir o modelo Abelhinha Interativo pelo WhatsApp">Quero este modelo</a></div></article>
 <article class="model"><div class="model-art"><img src="/link-bio-dcconvites/modelos/jardim.webp" width="480" height="408" loading="lazy" decoding="async" alt="Arte do modelo Jardim"></div><div class="model-copy"><p class="format">Imagem ou PDF interativo</p><h3>Jardim</h3><p class="price">A partir de <strong>R$ 30,00</strong></p><a class="model-link" href="https://wa.me/5531995362452?text=Ol%C3%A1%21%20Vim%20pela%20bio%20da%20DC%20Convites%20e%20gostei%20do%20modelo%20Jardim.%20Quero%20saber%20como%20personalizar%20para%20a%20minha%20festa." aria-label="Pedir o modelo Jardim pelo WhatsApp">Quero este modelo</a></div></article>
