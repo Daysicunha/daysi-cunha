@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    {"source": "/link-bio-dcconvites", "destination": "/link-bio-dcconvites/index.html"}
+  ]
+}
