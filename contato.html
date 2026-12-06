@@ -49,8 +49,9 @@
     />
     <link rel="stylesheet" href="assets/css/style.css" />
     <script src="assets/js/site-data.js" defer></script>
-    <script src="assets/js/main.js?v=20261123-7" defer></script>
+    <script src="assets/js/main.js?v=20261206-auditoria" defer></script>
   <link rel="stylesheet" href="assets/css/creative-tech-editorial.css?v=20261123-6"><link rel="stylesheet" href="assets/css/creative-tech-inner.css?v=20261123-7">
+<link rel="stylesheet" href="assets/css/creative-tech-system.css?v=20261206">
 </head>
   <body class="ct ct-inner" data-page="contato">
     <div data-site-header></div>
@@ -58,9 +59,9 @@
       <section class="page-hero page-hero--compact">
         <div class="container">
           <p class="eyebrow">Conexões e oportunidades</p>
-          <h1 class="display">Toda grande criação começa com uma possibilidade.</h1>
+          <h1 class="display">Vamos conversar sobre seu projeto?</h1>
           <p class="lead">
-            Tem uma ideia, uma oportunidade profissional, uma parceria ou vontade de trocar experiências? Escreva abaixo para iniciar uma conversa no WhatsApp.
+            Para ideias, parcerias e oportunidades profissionais, escreva uma mensagem abaixo. Para contratar um serviço, fale com a DAYSLUME.
           </p>
         </div>
       </section>
@@ -70,57 +71,37 @@
             <label class="field"
               >Nome<input name="name" required autocomplete="name" /></label
             ><label class="field"
-              >Empresa ou projeto (opcional)<input name="business"
-                autocomplete="organization" /></label
-            ><label class="field"
-              >E-mail<input
-                name="email"
-                type="email"
-                required
-                autocomplete="email" /></label
-            ><label class="field"
-              >WhatsApp <span class="field-optional">(opcional)</span><input
-                name="whatsapp"
-                type="tel"
-                inputmode="tel"
-                autocomplete="tel" /></label
-            ><label class="field"
               >Assunto<select name="service" required>
                 <option value="" disabled selected>Selecione uma opção</option>
-                <option value="parceria">Parceria ou colaboração</option><option value="oportunidade">Oportunidade profissional</option><option value="projeto">Projeto ou ideia</option><option value="conversa">Troca de experiências</option><option value="landing-pages">Landing page</option>
-                <option value="sites-completos">Site Institucional Estratégico</option>
+                <option value="parceria">Parceria ou colaboração</option><option value="oportunidade">Oportunidade profissional</option><option value="projeto">Projeto ou ideia</option><option value="conversa">Troca de experiências</option><option value="landing-pages" hidden>Landing page</option><option value="sites-completos" hidden>Site Institucional Estratégico</option>
               </select></label
             ><label class="field"
-              >Objetivo<textarea
+              >Mensagem<textarea
                 name="goal"
                 rows="4"
                 required
                 placeholder="O que você gostaria de conversar?"
               ></textarea></label
-            ><label class="field"
-              >Prazo desejado<input
-                name="deadline"
-                placeholder="Ex.: nas próximas duas semanas" /></label
-            ><button class="button button--primary" type="submit">
-              Iniciar conversa pelo WhatsApp
+            ><button class="button button--primary" type="submit" disabled data-contact-submit>
+              Abrir mensagem no WhatsApp
             </button>
             <p class="form-note">
-              Ao continuar, você abre uma conversa no WhatsApp com os dados que
-              informou. Consulte a
+              Nada é enviado automaticamente. Você pode revisar a mensagem no WhatsApp antes de enviar. Consulte a
               <a href="privacidade.html">política de privacidade</a>.
             </p>
-          </form>
+          <noscript><p>Abra o WhatsApp pelo link de contato direto ao lado.</p></noscript></form>
           <aside class="contact-actions" aria-label="Canais de contato direto">
             <a
               class="contact-action contact-action--primary"
               data-whatsapp-link
+              href="https://wa.me/5531995362452"
               target="_blank"
               rel="noopener noreferrer"
             >
               <span
                 ><small>WhatsApp</small><strong>Conversar agora</strong></span
               >
-              <b aria-hidden="true">↗</b>
+              <svg class="ct-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg>
             </a>
             <a
               class="contact-action"
@@ -129,7 +110,7 @@
               rel="noopener noreferrer"
             >
               <span><small>Instagram</small><strong>@daysicunha</strong></span>
-              <b aria-hidden="true">↗</b>
+              <svg class="ct-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg>
             </a>
             <a
               class="contact-action"
@@ -138,9 +119,9 @@
               rel="noopener noreferrer"
             >
               <span><small>LinkedIn</small><strong>Daysi Cunha</strong></span>
-              <b aria-hidden="true">↗</b>
+              <svg class="ct-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg>
             </a>
-          <div class="ct-glass ct-inner-card"><span class="ct-meta">Para contratar serviços</span><h3>DAYSLUME</h3><p>Conheça as soluções e serviços do meu estúdio criativo e de tecnologia.</p><a class="ct-project-link" href="https://dayslume.daysicunha.com.br/">Visitar DAYSLUME ↗</a></div></aside>
+          <div class="ct-glass ct-inner-card"><span class="ct-meta">Para contratar serviços</span><h3>DAYSLUME</h3><p>Conheça as soluções e serviços do meu estúdio criativo e de tecnologia.</p><a class="ct-project-link" href="https://dayslume.daysicunha.com.br/">Visitar DAYSLUME <svg class="ct-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div></aside>
         </div>
       </section>
     </main>

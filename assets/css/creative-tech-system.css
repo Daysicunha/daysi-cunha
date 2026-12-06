@@ -1,0 +1,71 @@
+/* Shared editorial component rules. Older routes keep their existing stylesheet. */
+body.ct {
+  --ds-surface: #211925;
+  --ds-paper: #f3efe8;
+  --ds-ink: #231525;
+  --ds-accent: #ff3d9a;
+  --ds-accent-light: #ff83bd;
+  --ds-plum-ink: #68435f;
+  --ds-control-radius: 999px;
+  --ds-portrait-radius: 20px;
+  --ds-touch: 44px;
+  --ds-focus: #922360;
+}
+.ct .ct-btn, .ct-inner .button {
+  min-height: var(--ds-touch);
+  border-radius: var(--ds-control-radius);
+  font-family: var(--ct-body);
+}
+.ct .ct-btn--primary, .ct-inner .button--primary {
+  background: linear-gradient(110deg,var(--ds-accent-light),var(--ds-accent));
+  color: var(--ds-ink);
+}
+.ct .ct-btn--primary:visited, .ct-inner a.button--primary:visited {color:var(--ds-ink)}
+.ct .ct-btn:disabled,.ct-inner .button:disabled {opacity:.55;cursor:not-allowed}
+.ct :is(a,button,input,select,textarea,summary):focus-visible {
+  outline:3px solid var(--ds-accent-light);
+  outline-offset:3px;
+}
+.ct :is(.ct-light,.light) :is(a,button,input,select,textarea,summary):focus-visible {
+  outline-color:var(--ds-focus);
+}
+.ct .ct-light :is(.ct-kicker,.ct-meta,.ct-project-link) {color:var(--ds-plum-ink)}
+.ct .ct-arrow {display:inline-block;flex:none;width:1em;height:1em;vertical-align:-.13em;margin-inline-start:.15em}
+.ct .ct-search-label {display:block;font-weight:700;margin:0 0 .45rem}
+.ct .ct-product-heading {margin-top:clamp(32px,6vw,66px)}
+.ct .ct-product-details summary {font-weight:700;cursor:pointer;padding:.65rem 0;min-height:var(--ds-touch)}
+.ct .ct-product-details p {margin:0 0 .5rem}
+/* Match the frame to the photo's intrinsic 3:4 ratio, not the previous portrait. */
+.ct .ct-about-img.ct-about-framed,
+.ct-inner .ct-inner-portrait.ct-about-framed {
+  display:block;
+  width:min(100%,410px);
+  height:auto;
+  aspect-ratio:3 / 4;
+  align-self:center;
+  justify-self:center;
+  max-height:none;
+  object-fit:cover;
+  object-position:center 36%;
+  overflow:hidden;
+  border:0;
+  border-radius:var(--ds-portrait-radius);
+  margin-inline:auto;
+}
+.ct-inner .ct-inner-portrait.ct-about-framed img {
+  display:block;
+  width:100%;
+  height:100%;
+  max-height:none;
+  object-fit:cover;
+  object-position:center 36%;
+  filter:none;
+}
+@media(max-width:760px){
+  .ct .ct-about-img.ct-about-framed,
+  .ct-inner .ct-inner-portrait.ct-about-framed {width:min(100%,360px)}
+  .ct .ct-hero--layered>.ct-portrait{height:clamp(250px,79vw,390px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ct .ct-btn,.ct-inner .button,.ct .ct-project {transition:none;animation:none}
+}

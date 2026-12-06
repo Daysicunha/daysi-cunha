@@ -14,7 +14,7 @@
 
   const headerTarget = document.querySelector("[data-site-header]");
   if(headerTarget){
-    headerTarget.innerHTML = `<a class="ct-skip" href="#conteudo">Pular para o conteúdo</a><header class="ct-header"><div class="ct-wrap ct-nav"><a class="ct-brand" href="${root}index.html#inicio" aria-label="Daysi Cunha, início"><span class="ct-brand-mark" aria-hidden="true">D</span><span>Daysi Cunha<i>.</i></span></a><button class="ct-btn ct-menu" type="button" aria-controls="ct-navigation" aria-expanded="false" aria-label="Abrir menu">Menu ☰</button><nav class="ct-navlinks" id="ct-navigation" aria-label="Navegação principal">${navItems.map(([href,label,key])=>`<a href="${root}${href}" ${page===key?'aria-current="page"':""}>${label}</a>`).join("")}</nav><a class="ct-btn" href="${root}contato.html">Vamos conversar ↗</a></div></header>`;
+    headerTarget.innerHTML = `<a class="ct-skip" href="#conteudo">Pular para o conteúdo</a><header class="ct-header"><div class="ct-wrap ct-nav"><a class="ct-brand" href="${root}index.html#inicio" aria-label="Daysi Cunha, início"><span class="ct-brand-mark" aria-hidden="true">D</span><span>Daysi Cunha<i>.</i></span></a><button class="ct-btn ct-menu" type="button" aria-controls="ct-navigation" aria-expanded="false" aria-label="Abrir menu">Menu ☰</button><nav class="ct-navlinks" id="ct-navigation" aria-label="Navegação principal">${navItems.map(([href,label,key])=>`<a href="${root}${href}" ${page===key?'aria-current="page"':""}>${label}</a>`).join("")}</nav><a class="ct-btn" href="${root}contato.html">Vamos conversar <svg class="ct-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div></header>`;
     const toggle=headerTarget.querySelector(".ct-menu"),nav=headerTarget.querySelector(".ct-navlinks");
     function setMenu(open){toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");nav.classList.toggle("is-open",open);}
     toggle.addEventListener("click",()=>setMenu(toggle.getAttribute("aria-expanded")!=="true"));
@@ -80,18 +80,22 @@
     const selectedService = new URLSearchParams(window.location.search).get("servico");
     const serviceField = contactForm.elements.service;
     if (selectedService && site.services[selectedService]) serviceField.value = selectedService;
+    contactForm.querySelector("[data-contact-submit]")?.removeAttribute("disabled");
     contactForm.addEventListener("submit", (event) => {
       event.preventDefault();
       const data = new FormData(contactForm);
+      for (const field of [contactForm.elements.name, contactForm.elements.goal]) {
+        if (field.value.trim()) continue;
+        field.setCustomValidity("Preencha este campo para continuar.");
+        field.addEventListener("input", () => field.setCustomValidity(""), { once:true });
+        field.reportValidity();
+        return;
+      }
       const message = [
         "Olá, Daysi! Gostaria de conversar.",
-        `Nome: ${data.get("name")}`,
-        `Empresa ou projeto: ${data.get("business") || "Não informado"}`,
-        `E-mail: ${data.get("email")}`,
-        `WhatsApp: ${data.get("whatsapp") || "Não informado"}`,
+        `Nome: ${data.get("name").trim()}`,
         `Assunto: ${site.services[data.get("service")] || data.get("service")}`,
-        `Objetivo: ${data.get("goal")}`,
-        `Prazo: ${data.get("deadline") || "Não informado"}`,
+        `Mensagem: ${data.get("goal").trim()}`,
       ].join("\n");
       window.location.assign(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`);
     });
@@ -104,11 +108,12 @@
   let activeCategory = "todos";
 
   function filterArticles() {
-    const query = blogSearch ? blogSearch.value.toLowerCase().trim() : "";
+    const normalize = text => text.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    const query = blogSearch ? normalize(blogSearch.value) : "";
     let visible = 0;
     articleCards.forEach((card) => {
       const categoryMatches = activeCategory === "todos" || card.dataset.category === activeCategory;
-      const queryMatches = !query || card.textContent.toLowerCase().includes(query);
+      const queryMatches = !query || normalize(card.textContent).includes(query);
       const show = categoryMatches && queryMatches;
       card.hidden = !show;
       if (show) visible += 1;

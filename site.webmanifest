@@ -1,12 +1,12 @@
 {
-  "name": "Daysi Cunha | Presença Digital Estratégica",
+  "name": "Daysi Cunha | Design e tecnologia",
   "short_name": "Daysi Cunha",
-  "description": "Landing pages e sites institucionais com estratégia, clareza e intenção.",
+  "description": "Portfólio, marcas, aplicativos e experiências de design e tecnologia criados por Daysi Cunha.",
   "lang": "pt-BR",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0A0A0A",
-  "theme_color": "#0A0A0A",
+  "background_color": "#211925",
+  "theme_color": "#211925",
   "icons": [
     {
       "src": "assets/images/favicon-192.png",
