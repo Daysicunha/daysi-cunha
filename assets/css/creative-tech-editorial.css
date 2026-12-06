@@ -181,9 +181,9 @@ html{scroll-behavior:smooth}html.ct-intro-open{overflow:hidden}.ct-skip{position
 .ct-hero.ct-hero--layered{background-image:radial-gradient(ellipse at 76% 31%,#9e357663 0%,transparent 55%),linear-gradient(153deg,transparent 34%,#ff72b62d 40%,#ff84bf74 42%,#ff3d9a24 44%,transparent 53%),linear-gradient(22deg,transparent 30%,#f96baf40 36%,#e872ae17 38%,transparent 46%),linear-gradient(120deg,#261426,#4e2347 58%,#29162b);background-size:cover;background-position:center;background-repeat:no-repeat}
 .ct-hero--layered>.ct-portrait img{max-width:100%;object-fit:contain}
 @media(max-width:760px){
-  .ct-hero.ct-hero--layered{background-size:auto 100%;background-position:58% 0}
-  .ct-hero--layered>.ct-portrait{height:clamp(290px,87vw,410px)}
-  .ct-hero--layered>.ct-portrait img{mask-image:linear-gradient(to bottom,#000 0%,#000 92%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 92%,transparent 100%)}
+  .ct-hero.ct-hero--layered{background-size:100% 100%;background-position:center}
+  .ct-hero--layered>.ct-portrait{height:clamp(290px,87vw,410px);background:none}
+  .ct-hero--layered>.ct-portrait img{filter:none;mask-image:linear-gradient(to bottom,#000 0%,#000 90%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 90%,transparent 100%)}
   .ct-film--motion .ct-film-controls{width:min(92%,380px)}
 }
 @media(max-height:550px){.ct-film--motion .ct-film-controls{bottom:10px;gap:5px}.ct-film--motion .ct-film-stage{overflow-y:auto}}
