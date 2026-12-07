@@ -54,6 +54,9 @@ body{background:#f4ece1;background-image:repeating-linear-gradient(105deg,#351b2
 @media(max-width:680px){.hero-layout{grid-template-columns:1fr;gap:19px}.hero h1{font-size:clamp(3.05rem,12.3vw,5.1rem)}.demo{width:min(100%,325px);margin-top:6px}.hero .quiet{font-size:.85rem}.hero-actions a{flex:0 auto}.guide dl{grid-template-columns:1fr}}
 @media(max-width:367px){.hero-actions a{flex:1 0 100%}.hero .quiet{margin-top:-10px}.envelope{min-height:153px}.brand{font-size:.71rem}.hero{padding:15px}}
 @media(prefers-reduced-motion:reduce){.envelope::after,.seal{transition:none}.demo-card{animation:none}}
+.experience-teaser{margin-top:clamp(18px,3.5vw,32px);padding:clamp(17px,3.2vw,31px);display:flex;align-items:center;justify-content:space-between;gap:14px 25px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:3px}
+.experience-teaser h2{font-size:clamp(1.75rem,4vw,2.55rem);margin:6px 0}.experience-teaser p:not(.kicker){color:var(--muted);max-width:48ch}.experience-teaser .button{gap:8px}
+@media(max-width:500px){.experience-teaser .button{width:100%}}
 </style>
 </head>
 <body>
@@ -67,6 +70,10 @@ body{background:#f4ece1;background-image:repeating-linear-gradient(105deg,#351b2
 <details class="demo"><summary class="envelope"><span class="seal" aria-hidden="true">DC</span><span class="envelope-label closed-label">Abrir o envelope</span><span class="envelope-label open-label">Fechar o envelope</span></summary>
 <div class="demo-card"><img src="/link-bio-dcconvites/modelos/capivara.webp" width="480" height="408" alt="Ilustração do convite Capivara"><p class="demo-note">Uma prévia do modelo Capivara</p><strong>A partir de R$ 30,00</strong><a href="https://wa.me/5531995362452?text=Ol%C3%A1%21%20Vim%20pela%20bio%20da%20DC%20Convites%20e%20gostei%20do%20modelo%20Capivara.%20Quero%20saber%20como%20personalizar%20para%20a%20minha%20festa.">Quero o modelo Capivara</a></div></details>
 </div></header>
+<section class="experience-teaser" aria-labelledby="experience-title">
+<div><p class="kicker">DC Experience · Casamentos</p><h2 id="experience-title">Villa Romântica</h2><p>Abra o envelope e descubra um convite que leva seus convidados a um jardim de oliveiras.</p></div>
+<a class="button primary" href="https://convites.daysicunha.com.br/dc-experience/villa-romantica/convite">Experimentar o convite <span aria-hidden="true">↗</span></a>
+</section>
 <section id="modelos" class="models" aria-labelledby="model-title">
 <div class="intro"><p class="kicker">Do catálogo da DC</p><h2 id="model-title">Escolha o convite da sua festa</h2><p>Seis modelos do catálogo, com preços iniciais. Ao escolher um, o nome do modelo já vai na mensagem do WhatsApp.</p></div>
 <div class="grid"><article class="model"><div class="model-art"><img src="/link-bio-dcconvites/modelos/capivara.webp" width="480" height="408" loading="lazy" decoding="async" alt="Arte do modelo Capivara"></div><div class="model-copy"><p class="format">Imagem ou PDF interativo</p><h3>Capivara</h3><p class="price">A partir de <strong>R$ 30,00</strong></p><a class="model-link" href="https://wa.me/5531995362452?text=Ol%C3%A1%21%20Vim%20pela%20bio%20da%20DC%20Convites%20e%20gostei%20do%20modelo%20Capivara.%20Quero%20saber%20como%20personalizar%20para%20a%20minha%20festa." aria-label="Pedir o modelo Capivara pelo WhatsApp">Quero este modelo</a></div></article>
